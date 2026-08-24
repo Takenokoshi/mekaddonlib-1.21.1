@@ -398,12 +398,12 @@ public abstract class BlockEntityMekALRecipeFactory<RECIPE extends Recipe<?>> ex
         sorting = input.getOrDefault(MekanismDataComponents.SORTING, sorting);
     }
 
-    protected static class ErrorTracker {
+    public static class ErrorTracker {
 
         private final List<RecipeError> errorTypes;
         private final IntSet globalTypes;
 
-        private final boolean[][] trackedErrors;
+        final boolean[][] trackedErrors;
         private final int processes;
 
         public ErrorTracker(List<RecipeError> errorTypes, Set<RecipeError> globalErrorTypes, int processes) {
@@ -425,7 +425,7 @@ public abstract class BlockEntityMekALRecipeFactory<RECIPE extends Recipe<?>> ex
             }
         }
 
-        private void track(MekanismContainer container) {
+        void track(MekanismContainer container) {
             container.trackArray(trackedErrors);
         }
 
@@ -436,7 +436,7 @@ public abstract class BlockEntityMekALRecipeFactory<RECIPE extends Recipe<?>> ex
             }
         }
 
-        private BooleanSupplier getWarningCheck(RecipeError error, int processIndex) {
+        BooleanSupplier getWarningCheck(RecipeError error, int processIndex) {
             if (processIndex >= 0 && processIndex < processes) {
                 int errorIndex = errorTypes.indexOf(error);
                 if (errorIndex >= 0) {

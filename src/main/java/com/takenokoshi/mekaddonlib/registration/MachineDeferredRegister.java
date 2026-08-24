@@ -9,6 +9,7 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import com.takenokoshi.mekaddonlib.blockentity.interfaces.IHasGuiSizeOffset;
+import com.takenokoshi.mekaddonlib.blockentity.interfaces.IMultiPageMachine;
 
 import mekanism.api.text.ILangEntry;
 import mekanism.common.attachments.component.AttachedSideConfig;
@@ -211,6 +212,76 @@ public class MachineDeferredRegister {
             Class<BE> beClass,
             UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
         SimpleMachineRegistryObject<BE> result = new SimpleMachineRegistryObject<>(modId, name,
+                blockRegister, tileRegister, containerRegister,
+                bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
+                        .sound(SoundType.STONE).mapColor(MapColor.STONE)),
+                attachedSideConfig,
+                holder, beConstructor, beClass, operator);
+        machines.add(result);
+        return result;
+    }
+
+    public <BE extends TileEntityMekanism & IHasGuiSizeOffset & IMultiPageMachine> MultiPageMachineRegistryObject<BE> registerMultiPage(
+            String name,
+            AttachedSideConfig attachedSideConfig,
+            Consumer<ItemRegistryObject<ItemBlockTooltip<BlockTileModel<BE, Machine<BE>>>>> holder,
+            BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
+            UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
+            Class<BE> beClass, ILangEntry entry,
+            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+        MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(name,
+                blockRegister, tileRegister, containerRegister,
+                bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
+                        .sound(SoundType.STONE).mapColor(MapColor.STONE)),
+                attachedSideConfig,
+                holder, beConstructor, beOperator, beClass, entry, operator);
+        machines.add(result);
+        return result;
+    }
+
+    public <BE extends TileEntityMekanism & IHasGuiSizeOffset & IMultiPageMachine> MultiPageMachineRegistryObject<BE> registerMultiPage(
+            String name,
+            AttachedSideConfig attachedSideConfig,
+            Consumer<ItemRegistryObject<ItemBlockTooltip<BlockTileModel<BE, Machine<BE>>>>> holder,
+            BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
+            UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
+            Class<BE> beClass,
+            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+        MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(modId, name,
+                blockRegister, tileRegister, containerRegister,
+                bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
+                        .sound(SoundType.STONE).mapColor(MapColor.STONE)),
+                attachedSideConfig,
+                holder, beConstructor, beOperator, beClass, operator);
+        machines.add(result);
+        return result;
+    }
+
+    public <BE extends TileEntityMekanism & IHasGuiSizeOffset & IMultiPageMachine> MultiPageMachineRegistryObject<BE> registerMultiPage(
+            String name,
+            AttachedSideConfig attachedSideConfig,
+            Consumer<ItemRegistryObject<ItemBlockTooltip<BlockTileModel<BE, Machine<BE>>>>> holder,
+            BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
+            Class<BE> beClass, ILangEntry entry,
+            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+        MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(name,
+                blockRegister, tileRegister, containerRegister,
+                bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
+                        .sound(SoundType.STONE).mapColor(MapColor.STONE)),
+                attachedSideConfig,
+                holder, beConstructor, beClass, entry, operator);
+        machines.add(result);
+        return result;
+    }
+
+    public <BE extends TileEntityMekanism & IHasGuiSizeOffset & IMultiPageMachine> MultiPageMachineRegistryObject<BE> registerMultiPage(
+            String name,
+            AttachedSideConfig attachedSideConfig,
+            Consumer<ItemRegistryObject<ItemBlockTooltip<BlockTileModel<BE, Machine<BE>>>>> holder,
+            BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
+            Class<BE> beClass,
+            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+        MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(modId, name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),

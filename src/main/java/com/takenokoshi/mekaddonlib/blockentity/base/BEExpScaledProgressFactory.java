@@ -10,16 +10,16 @@ import com.takenokoshi.mekaddonlib.upgrade.AdditionalUpgradeUtils;
 
 import mekanism.api.Upgrade;
 import mekanism.api.math.MathUtils;
-import mekanism.api.recipes.MekanismRecipe;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.common.util.UpgradeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public abstract class BEExpScaledProgressFactory<RECIPE extends MekanismRecipe<?>>
+public abstract class BEExpScaledProgressFactory<RECIPE extends Recipe<?>>
         extends BlockEntityMekALProgressFactory<RECIPE> {
 
     public BEExpScaledProgressFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state,
