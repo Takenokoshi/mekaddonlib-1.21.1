@@ -9,6 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import com.takenokoshi.mekaddonlib.blockentity.interfaces.IHasGuiSizeOffset;
+import com.takenokoshi.mekaddonlib.blockentity.interfaces.ISortableFactory;
 import com.takenokoshi.mekaddonlib.recipe.lookup.IMekALRecipeLookupHandler;
 import com.takenokoshi.mekaddonlib.recipe.lookup.MekALFactoryRecipeCacheLookupMonitor;
 
@@ -46,7 +47,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class BlockEntityMekALRecipeFactory<RECIPE extends Recipe<?>> extends TileEntityConfigurableMachine
-        implements IMekALRecipeLookupHandler<RECIPE>, IHasGuiSizeOffset {
+        implements IMekALRecipeLookupHandler<RECIPE>, IHasGuiSizeOffset, ISortableFactory {
 
     protected MekALFactoryRecipeCacheLookupMonitor<RECIPE>[] recipeCacheLookupMonitors;
     protected IContentsListener allMonitorsChanged;

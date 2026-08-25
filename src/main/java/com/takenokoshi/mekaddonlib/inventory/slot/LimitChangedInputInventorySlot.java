@@ -29,4 +29,9 @@ public class LimitChangedInputInventorySlot extends InputInventorySlot {
         return new LimitChangedInputInventorySlot(insertPredicate, isItemValid, listener, x, y, limit);
     }
 
+    public static LimitChangedInputInventorySlot at(
+            Predicate<@NotNull ItemStack> isItemValid, @Nullable IContentsListener listener, int x, int y, int limit) {
+        return new LimitChangedInputInventorySlot(isItemValid, isItemValid, listener, x, y, limit);
+    }
+
 }

@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import com.jerry.mekextras.common.block.attribute.ExtraAttribute;
 import com.jerry.mekextras.common.tier.ExtraFactoryTier;
 import com.takenokoshi.mekaddonlib.blockentity.interfaces.IHasGuiSizeOffset;
+import com.takenokoshi.mekaddonlib.blockentity.interfaces.ISortableFactory;
 import com.takenokoshi.mekaddonlib.recipe.lookup.IMekALRecipeLookupHandler;
 import com.takenokoshi.mekaddonlib.recipe.lookup.MekALFactoryRecipeCacheLookupMonitor;
 
@@ -44,7 +45,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class BlockEntityMekALExtraRecipeFactory<RECIPE extends Recipe<?>> extends TileEntityConfigurableMachine
-        implements IMekALRecipeLookupHandler<RECIPE>, IHasGuiSizeOffset  {
+        implements IMekALRecipeLookupHandler<RECIPE>, IHasGuiSizeOffset, ISortableFactory {
     protected MekALFactoryRecipeCacheLookupMonitor<RECIPE>[] recipeCacheLookupMonitors;
     protected IContentsListener allMonitorsChanged;
     protected final BooleanSupplier[] recheckAllRecipeErrors;
@@ -67,7 +68,8 @@ public abstract class BlockEntityMekALExtraRecipeFactory<RECIPE extends Recipe<?
     public BlockEntityMekALExtraRecipeFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state,
             List<RecipeError> errorTypes, Set<RecipeError> globalErrorTypes, int baselineMaxOperations) {
         super(blockProvider, pos, state);
-        this.errorTracker = new BlockEntityMekALRecipeFactory.ErrorTracker(errorTypes, globalErrorTypes, tier.processes);
+        this.errorTracker = new BlockEntityMekALRecipeFactory.ErrorTracker(errorTypes, globalErrorTypes,
+                tier.processes);
         this.activeStates = new boolean[tier.processes];
         recheckAllRecipeErrors = new BooleanSupplier[tier.processes];
         for (int i = 0; i < recheckAllRecipeErrors.length; i++) {
@@ -394,5 +396,5 @@ public abstract class BlockEntityMekALExtraRecipeFactory<RECIPE extends Recipe<?
         super.applyImplicitComponents(input);
         sorting = input.getOrDefault(MekanismDataComponents.SORTING, sorting);
     }
-    
+
 }

@@ -1,6 +1,6 @@
 package com.takenokoshi.mekaddonlib.network.to_server;
 
-import com.takenokoshi.mekaddonlib.blockentity.base.BlockEntityMekALRecipeFactory;
+import com.takenokoshi.mekaddonlib.blockentity.interfaces.ISortableFactory;
 import com.takenokoshi.mekaddonlib.core.MekAL;
 
 import io.netty.buffer.ByteBuf;
@@ -27,7 +27,7 @@ public record MekALFactoryToggleSortFactory(BlockPos pos) implements IMekanismPa
 
     @Override
     public void handle(IPayloadContext context) {
-        if (WorldUtils.getTileEntity(context.player().level(), pos) instanceof BlockEntityMekALRecipeFactory factory) {
+        if (WorldUtils.getTileEntity(context.player().level(), pos) instanceof ISortableFactory factory) {
             factory.toggleSorting();
         }
     }
