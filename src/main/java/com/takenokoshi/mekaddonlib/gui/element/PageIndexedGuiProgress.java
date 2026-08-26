@@ -14,12 +14,14 @@ public class PageIndexedGuiProgress extends GuiProgress implements IPageIndexedG
             int page) {
         super(handler, type, gui, x, y);
         this.page = page;
+        setPage(0);
     }
 
     public PageIndexedGuiProgress(IBooleanProgressInfoHandler handler, ProgressType type, IGuiWrapper gui, int x, int y,
             int page) {
         super(handler, type, gui, x, y);
         this.page = page;
+        setPage(0);
     }
 
     @Override

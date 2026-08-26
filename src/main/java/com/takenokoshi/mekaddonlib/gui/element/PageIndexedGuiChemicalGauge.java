@@ -16,6 +16,7 @@ public class PageIndexedGuiChemicalGauge extends GuiChemicalGauge implements IPa
             GaugeType type, IGuiWrapper gui, int x, int y, int sizeX, int sizeY, int page) {
         super(tankSupplier, tanksSupplier, type, gui, x, y, sizeX, sizeY);
         this.page = page;
+        setPage(0);
     }
 
     public PageIndexedGuiChemicalGauge(Supplier<IChemicalTank> tankSupplier, Supplier<List<IChemicalTank>> tanksSupplier,

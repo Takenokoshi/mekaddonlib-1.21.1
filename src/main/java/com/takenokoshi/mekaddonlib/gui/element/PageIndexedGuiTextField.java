@@ -12,12 +12,14 @@ public class PageIndexedGuiTextField extends GuiTextField implements IPageIndexe
             int page) {
         super(gui, parent, x, y, width, height);
         this.page = page;
+        setPage(0);
     }
 
     public PageIndexedGuiTextField(IGuiWrapper gui, int x, int y, int width, int height,
             int page) {
         super(gui, x, y, width, height);
         this.page = page;
+        setPage(0);
     }
 
     @Override

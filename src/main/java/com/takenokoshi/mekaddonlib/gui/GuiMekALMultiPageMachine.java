@@ -7,6 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 import com.takenokoshi.mekaddonlib.blockentity.interfaces.IHasGuiSizeOffset;
 import com.takenokoshi.mekaddonlib.blockentity.interfaces.IMultiPageMachine;
+import com.takenokoshi.mekaddonlib.gui.element.GuiMekALPageViewer;
 import com.takenokoshi.mekaddonlib.gui.element.IPageIndexedGuiElement;
 import com.takenokoshi.mekaddonlib.inventory.container.MekALMultiPageContainer;
 
@@ -65,17 +66,18 @@ public class GuiMekALMultiPageMachine<BE extends TileEntityMekanism & IHasGuiSiz
     @Override
     protected void addGuiElements() {
         super.addGuiElements();
-        addRenderableWidget(new MekanismButton(this, 0, -30, 18, 18,
+        addRenderableWidget(new GuiMekALPageViewer(this));
+        addRenderableWidget(new MekanismButton(this, 12, -22, 18, 18,
                 Component.literal("<"), this::previousPage));
-        addRenderableWidget(new MekanismButton(this, 90 - 18, -30, 18, 18,
+        addRenderableWidget(new MekanismButton(this, 138, -22, 18, 18,
                 Component.literal(">"), this::nextPage));
     }
 
     @Override
     protected void drawForegroundText(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY) {
         super.drawForegroundText(guiGraphics, mouseX, mouseY);
-        drawScrollingString(guiGraphics, Component.literal("Page:" + (page + 1) + "/" + totalPages), 24, -30,
-                IFancyFontRenderer.TextAlignment.LEFT, 0xffffff, 200, false);
+        drawScrollingString(guiGraphics, Component.literal("Page:" + (page + 1) + "/" + totalPages), 34, -18,
+                IFancyFontRenderer.TextAlignment.CENTER, titleTextColor(), 100, 0, false);
     }
 
 }

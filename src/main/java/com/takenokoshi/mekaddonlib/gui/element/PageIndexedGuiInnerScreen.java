@@ -15,6 +15,7 @@ public class PageIndexedGuiInnerScreen extends GuiInnerScreen implements IPageIn
             Supplier<List<Component>> renderStrings, int page) {
         super(gui, x, y, width, height, renderStrings);
         this.page = page;
+        setPage(0);
     }
 
     @Override

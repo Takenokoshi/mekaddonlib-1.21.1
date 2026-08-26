@@ -22,6 +22,7 @@ public class PageIndexedInventorySlot extends InventoryContainerSlot {
         super(slot, x, y, slotType, slotOverlay, warningAdder, uncheckedSetter);
         this.page = page;
         this.active = false;
+        setPage(0);
     }
 
     public void setPage(int page) {

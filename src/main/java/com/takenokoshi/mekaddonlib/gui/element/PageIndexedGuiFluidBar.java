@@ -12,6 +12,7 @@ public class PageIndexedGuiFluidBar extends GuiFluidBar implements IPageIndexedG
             int height, boolean horizontal, int page) {
         super(gui, infoProvider, x, y, width, height, horizontal);
         this.page = page;
+        setPage(0);
     }
 
     @Override

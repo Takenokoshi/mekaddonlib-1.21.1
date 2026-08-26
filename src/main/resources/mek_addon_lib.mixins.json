@@ -6,6 +6,7 @@
     "mixins": [
         "emextras.mekmm.TileEntityEMExtrasMMFactoriesMixin",
         "emextras.TileEntityEMExtraFactoryMixin",
+        "mekanism.BasicInventorySlotMixin",
         "mekanism.BlockTileBuilderMixin",
         "mekanism.CachedRecipeMixin",
         "mekanism.MekanismUtilsMixin",

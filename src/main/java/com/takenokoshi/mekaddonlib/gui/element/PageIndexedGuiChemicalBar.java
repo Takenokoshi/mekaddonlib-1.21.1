@@ -11,6 +11,7 @@ public class PageIndexedGuiChemicalBar extends GuiChemicalBar implements IPageIn
             int width, int height, boolean horizontal, int page) {
         super(gui, infoProvider, x, y, width, height, horizontal);
         this.page = page;
+        setPage(0);
     }
 
     @Override
