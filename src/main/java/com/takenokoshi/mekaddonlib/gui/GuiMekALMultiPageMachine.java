@@ -10,11 +10,13 @@ import com.takenokoshi.mekaddonlib.blockentity.interfaces.IMultiPageMachine;
 import com.takenokoshi.mekaddonlib.gui.element.GuiMekALPageViewer;
 import com.takenokoshi.mekaddonlib.gui.element.IPageIndexedGuiElement;
 import com.takenokoshi.mekaddonlib.inventory.container.MekALMultiPageContainer;
+import com.takenokoshi.mekaddonlib.network.to_server.PacketGuiMultiPageSync;
 
 import mekanism.client.gui.GuiConfigurableTile;
 import mekanism.client.gui.element.GuiElement;
 import mekanism.client.gui.element.button.MekanismButton;
 import mekanism.client.render.IFancyFontRenderer;
+import mekanism.common.network.PacketUtils;
 import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.common.tile.interfaces.ISideConfiguration;
 import net.minecraft.client.gui.GuiGraphics;
@@ -41,7 +43,8 @@ public class GuiMekALMultiPageMachine<BE extends TileEntityMekanism & IHasGuiSiz
 
     protected void changePage(int i) {
         page = Math.floorMod(page + i, totalPages);
-        menu.pageIndexedInventorySlots.forEach(p -> p.setPage(page));
+        menu.setPage(page);
+        PacketUtils.sendToServer(new PacketGuiMultiPageSync(page));
         pagedElements.forEach(p -> p.setPage(page));
     }
 

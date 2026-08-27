@@ -3,7 +3,7 @@ package com.takenokoshi.mekaddonlib.gui.tab;
 import org.jetbrains.annotations.NotNull;
 
 import com.takenokoshi.mekaddonlib.blockentity.interfaces.ISortableFactory;
-import com.takenokoshi.mekaddonlib.network.to_server.MekALFactoryToggleSortFactory;
+import com.takenokoshi.mekaddonlib.network.to_server.PacketGuiMekALFactoryToggleSort;
 
 import mekanism.client.SpecialColors;
 import mekanism.client.gui.IGuiWrapper;
@@ -37,6 +37,6 @@ public class GuiMekALFactorySortingTab<BE extends TileEntityMekanism & ISortable
 
     @Override
     public void onClick(double mouseX, double mouseY, int button) {
-        PacketUtils.sendToServer(new MekALFactoryToggleSortFactory(dataSource.getBlockPos()));
+        PacketUtils.sendToServer(new PacketGuiMekALFactoryToggleSort(dataSource.getBlockPos()));
     }
 }

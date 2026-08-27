@@ -13,6 +13,7 @@ import mekanism.common.registration.impl.ContainerTypeRegistryObject;
 import mekanism.common.tile.base.TileEntityMekanism;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
 public class MekALMultiPageContainer<BE extends TileEntityMekanism & IHasGuiSizeOffset & IMultiPageMachine>
         extends MekALDynamicSizedContainer<BE> {
@@ -35,6 +36,19 @@ public class MekALMultiPageContainer<BE extends TileEntityMekanism & IHasGuiSize
             pageIndexedInventorySlots.add(pageIndexedInventorySlot);
         }
         return super.addSlot(slot);
+    }
+
+    @Override
+    public boolean canTakeItemForPickAll(@NotNull ItemStack stack, @NotNull Slot slot) {
+        if (slot instanceof PageIndexedInventorySlot pageIndexedInventorySlot) {
+            return pageIndexedInventorySlot.isPageActive()
+                    && super.canTakeItemForPickAll(stack, pageIndexedInventorySlot);
+        }
+        return super.canTakeItemForPickAll(stack, slot);
+    }
+
+    public void setPage(int page){
+        pageIndexedInventorySlots.forEach(slot->slot.setPage(page));
     }
 
 }
